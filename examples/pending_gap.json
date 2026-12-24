@@ -1,0 +1,24 @@
+{
+  "comment": "A report that drops 50 ETH of pending balance inside the reported CL total. The window breach is real, the second opinion matches the validators-only figure, and the pending loss is never compared.",
+  "window_seconds": 3110400,
+  "cl_withdrawals": 0,
+  "params": {
+    "pre_cl_balance": 1000000000000000000000,
+    "post_cl_balance": 900000000000000000000,
+    "post_cl_validators_balance": 850000000000000000000,
+    "deposits": 0,
+    "time_elapsed": 86400,
+    "max_cl_balance_decrease_bp": 100,
+    "withdrawal_vault_balance": 10000000000000000000,
+    "cl_balance_oracles_error_upper_bp_limit": 50
+  },
+  "window": [
+    {"timestamp": 0, "cl_balance": 1000000000000000000000, "deposits": 0, "cl_withdrawals": 0},
+    {"timestamp": 86400, "cl_balance": 900000000000000000000, "deposits": 0, "cl_withdrawals": 0}
+  ],
+  "opinion": {
+    "cl_oracle_balance_gwei": 850000000000,
+    "oracle_withdrawal_vault_balance": 10000000000000000000,
+    "success": true
+  }
+}
