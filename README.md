@@ -35,12 +35,23 @@ Exit codes: `0` accepted with nothing unauthenticated, `1` reverted **or** pendi
 
 ## What it models, and what it does not
 
-* Models: the early returns, the window baseline rule (including the pre-window anchor), the deposits/withdrawals adjustment, the allowance, and the three second-opinion comparisons (balance below report, difference beyond the error limit, withdrawal-vault mismatch).
-* Does not model: the token rebase limiter, the withdrawal-vault and burn checks, or any state outside this one check. It is a model of one function family, not a report validator for the whole sanity checker.
+* `lido_oracle/checks.py` — the CL balance decrease check: the early returns, the window baseline rule
+  (including the pre-window anchor), the deposits/withdrawals adjustment, the allowance, and the three
+  second-opinion comparisons (balance below report, difference beyond the error limit, withdrawal-vault
+  mismatch).
+* `lido_oracle/rebase.py` — the positive token rebase limiter (`initLimiterState`, `increaseEther`,
+  `decreaseEther`, `getSharesToBurnLimit`) and the three pure checks that run before it: withdrawal
+  vault, EL rewards vault, and shares requested to burn. The limiter returns only what it consumed, so
+  the model reports how much reported growth was silently not applied.
+* Does not model: the share-rate simulation, the burner's internal accounting, or any state outside
+  these paths. It is a model of named functions, not a full report validator.
 
 ## Status
 
-12 unit tests, green, covering the early returns, the window math, the anchor rule, the breach path, the #1968 scenario, and each second-opinion revert.
+26 unit tests, green: the decrease check (early returns, window math, anchor rule, breach path, the
+#1968 scenario, each second-opinion revert) and the limiter (percentage cap, partial consumption,
+unlimited rebase, negative pooled ether, shrinking shares-to-burn limit) plus the three vault and burn
+checks.
 
 ## License
 
